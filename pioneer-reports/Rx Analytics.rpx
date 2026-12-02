@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ActiveReportsLayout Version="3.4" PrintWidth="15264" DocumentName="Rx Analytics" ScriptLang="C#" ShowParamUI="0" MasterReport="0">
+  <NewTechReport reportName="Rx Analytics" templateId="370" isSubreport="False" reportDescription="Returns Rx Transaction information sorted by Patient Alternate ID Only for Pt Alt IDs not equal to &quot;Self&quot; or &quot;Mail&quot;" />
+  <StyleSheet>
+    <Style Name="Normal" Value="font-family: Arial; font-style: normal; text-decoration: none; font-weight: normal; font-size: 10pt; color: Black; ddo-char-set: 186" />
+    <Style Name="Heading1" Value="font-size: 16pt; font-weight: bold" />
+    <Style Name="Heading2" Value="font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: italic" />
+    <Style Name="Heading3" Value="font-size: 13pt; font-weight: bold" />
+  </StyleSheet>
+  <Sections>
+    <Section Type="ReportHeader" Name="ReportHeader1" Height="64.1999" BackColor="16777215" />
+    <Section Type="PageHeader" Name="pageHeader" Height="345" BackColor="16777215" CanGrow="0" CanShrink="1">
+      <Control Type="AR.Label" Name="Label2" BorderLeftStyle="1" BorderTopStyle="1" BorderRightStyle="1" BorderBottomStyle="1" Left="0" Top="0" Width="15249.6" Height="316.8" Caption="Patient Transaction Details By Patient Alternate ID" Style="font-family: Times New Roman; font-size: 10pt; font-style: normal; font-weight: bold; text-align: center" />
+    </Section>
+    <Section Type="GroupHeader" Name="GroupHeader1" Height="0" BackColor="16777215" />
+    <Section Type="GroupHeader" Name="PtAltIDHeader1" Height="300" DataField="PatientAlternateID" GroupKeepTogether="1" RepeatStyle="1" BackColor="16777215" KeepTogether="1">
+      <Control Type="AR.Field" Name="txtPatientAlternateID1" DataField="PatientAlternateIDForHeader" Left="0" Top="11.52" Width="9254.88" Height="288" Text="PatientAlternateIDForHeader" Style="font-weight: bold; text-decoration: underline" />
+    </Section>
+    <Section Type="GroupHeader" Name="ItemHeader" Height="480" RepeatStyle="1" BackColor="16777215">
+      <Control Type="AR.Field" Name="TextBox12" Left="786.24" Top="0" Width="882.7198" Height="360" Text="Rx &#xD;&#xA;Number" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox6" Left="2396.161" Top="180" Width="2283.84" Height="180" Text="Patient ID" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox8" Left="0" Top="180" Width="714.2401" Height="180" Text="Date Filled" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox13" Left="8709.122" Top="0" Width="898.5601" Height="360" Text="Dispensed NDC" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox20" Left="9665.284" Top="0" Width="868.3203" Height="360" Text="Dispensed&#xD;&#xA;Quantity" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox24" Left="11098.08" Top="0" Width="627.8398" Height="360" Text="net profit" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Line" Name="Line1" X1="15264" Y1="390.2401" X2="0" Y2="390.2401" />
+      <Control Type="AR.Field" Name="TextBox10" Left="11754.72" Top="0" Width="692.6399" Height="360" Text="Acq.&#xD;&#xA;Cost" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox18" Left="6567.84" Top="180" Width="2543.041" Height="180" Text="Dispensed Item Name" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox3" Left="10562.4" Top="0" Width="478.0811" Height="360" Text="Days &#xD;&#xA;Suppy" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox22" Left="1668.96" Top="0" Width="525.5999" Height="360" Text="Compound" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox29" Left="4007.52" Top="0" Width="887.0399" Height="360" Text="generic" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox5" Left="4894.56" Top="0" Width="538.5601" Height="360" Text="TP" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox31" Left="12490.56" Top="0" Width="692.6399" Height="360" Text="total paid" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox32" Left="13217.76" Top="180" Width="1602.721" Height="180" Text="Prescriber Full Name" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox14" Left="5879.521" Top="0" Width="538.5601" Height="360" Text="BIN" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox23" Left="5342.4" Top="30.24" Width="538.5601" Height="360" Text="Type" Style="font-family: Times New Roman; font-size: 7pt; font-weight: bold" />
+    </Section>
+    <Section Type="Detail" Name="detail" Height="240.48" BackColor="16777215">
+      <Control Type="AR.Field" Name="TextBox9" DataField="DateFilled" Left="0" Top="0" Width="714.24" Height="180" Text="[DateFilled]" OutputFormat="MM/dd/yyyy" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox19" DataField="DispensedItemName" Left="6567.84" Top="0" Width="2687.039" Height="180" Text="[DispensedItemName]" OutputFormat="" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox21" DataField="DispensedItemNDC" Left="8709.122" Top="0" Width="927.3602" Height="180" Text="NDC" OutputFormat="" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox11" DataField="AcquisitionCost" Left="11754.73" Top="0" Width="692.6399" Height="180" Text="AcquisitionCost" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox25" DataField="=RxNumber.ToString() + &quot; &quot; + RefillNumber.ToString(&quot;00&quot;)" Left="786.24" Top="0" Width="853.9201" Height="180" Text="RxNumber" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox27" DataField="PatientID" Left="2381.76" Top="0" Width="1625.76" Height="180" Text="[Patient ID]" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox7" DataField="DispensedQuantity" Left="9665.282" Top="0" Width="868.3204" Height="180" Text="[DispensedQuantity]" OutputFormat="0.00" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox16" DataField="DaysSupply" Left="10562.4" Top="0" Width="463.6823" Height="180" Text="Days Supplied" OutputFormat="0.00" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox26" DataField="NetProfit" Left="11083.68" Top="0" Width="627.8201" Height="180" Text="[MPR]" OutputFormat="0.00" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox17" DataField="IsCompound" Left="1668.96" Top="0" Width="669.6003" Height="180" Text="CMP" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox28" DataField="IsGeneric" Left="4011.84" Top="0" Width="714.24" Height="180" Text="Genreic" OutputFormat="mmm-yy" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox4" DataField="PrimaryThirdParty" Left="4860" Top="0" Width="480.9601" Height="180" Text="TP" OutputFormat="" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal; text-align: center" />
+      <Control Type="AR.Field" Name="TextBox30" DataField="TotalPricePaid" Left="12490.56" Top="0" Width="692.6399" Height="180" Text="DispensedAWP" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox33" DataField="PrescriberFullNameFirstThenLastWithSalutation" Left="13217.76" Top="0" Width="2031.842" Height="180" Text="[PrescriberFullName]" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal" />
+      <Control Type="AR.Field" Name="TextBox15" DataField="PrimaryThirdPartyBIN" Left="5879.521" Top="0" Width="480.9601" Height="180" Text="Bin" OutputFormat="" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal; text-align: center" />
+      <Control Type="AR.Field" Name="TextBox43" DataField="PrimaryPlanTypeText" Left="5340.96" Top="0" Width="480.9601" Height="180" Text="TP" OutputFormat="" Style="font-family: Times New Roman; font-size: 7pt; font-weight: normal; text-align: center" />
+    </Section>
+    <Section Type="GroupFooter" Name="ItemFooter" Height="0" BackColor="16777215" KeepTogether="1" />
+    <Section Type="GroupFooter" Name="PtAltIDFooter1" Height="779.9999" BackColor="16777215" NewPage="2">
+      <Control Type="AR.Label" Name="Label3" Left="4893.12" Top="129.6" Width="986.3999" Height="227.52" Caption="Totals:" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-align: left; text-decoration: underline" />
+      <Control Type="AR.Label" Name="Label4" Left="5996.16" Top="129.6" Width="1175.04" Height="227.52" Caption="No. of Patients" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox34" DataField="PatientID" Left="5880.961" Top="357.1201" Width="1290.24" Height="288" Text="# Pts" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="3" SummaryFunc="11" SummaryRunning="1" SummaryGroup="PtAltIDHeader1" SummaryDistinct="PatientID" />
+      <Control Type="AR.Label" Name="Label5" Left="8235.36" Top="129.6" Width="375.8403" Height="227.52" Caption=" Rxs" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox35" DataField="RxTransactionID" Left="7171.2" Top="357.1201" Width="1440" Height="288" Text="# Rx" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="3" SummaryFunc="11" SummaryRunning="1" SummaryGroup="PtAltIDHeader1" SummaryDistinct="RxTransactionID" />
+      <Control Type="AR.Label" Name="Label6" Left="9460.801" Top="129.6" Width="1339.201" Height="227.52" Caption=" # of 30 Day Fills" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold" />
+      <Control Type="AR.Label" Name="Label7" Left="11448" Top="129.6" Width="791.9996" Height="227.52" Caption="Total Paid" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox37" DataField="TotalPricePaid" Left="10800" Top="357.1201" Width="1440" Height="288" Text="#,##0.00" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="3" SummaryRunning="1" SummaryGroup="PtAltIDHeader1" />
+      <Control Type="AR.Label" Name="Label8" Left="13219.2" Top="129.6" Width="460.8002" Height="227.52" Caption="Net Profit" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold" />
+      <Control Type="AR.Field" Name="TextBox38" DataField="NetProfit" Left="12240" Top="357.1201" Width="1440" Height="288" Text="#,##0.00" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="3" SummaryRunning="1" SummaryGroup="PtAltIDHeader1" />
+      <Control Type="AR.Field" Name="SumOfDS" DataField="DaysSuppliedDividedBy30" Left="8625.601" Top="357.1201" Width="2188.8" Height="288" Text="#,##0.00" OutputFormat="#,##0" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="3" SummaryRunning="1" SummaryGroup="PtAltIDHeader1" />
+      <Control Type="AR.Line" Name="Line2" X1="15264" Y1="8.583069E-05" X2="0" Y2="8.583069E-05" />
+    </Section>
+    <Section Type="GroupFooter" Name="GroupFooter1" Height="780.48" BackColor="16777215">
+      <Control Type="AR.Label" Name="Label9" Left="13217.76" Top="264.96" Width="460.8002" Height="227.52" Caption="Net" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-decoration: underline" />
+      <Control Type="AR.Label" Name="Label10" Left="5994.722" Top="264.96" Width="1175.04" Height="227.52" Caption="No. of Patients" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-decoration: underline" />
+      <Control Type="AR.Field" Name="TextBox36" DataField="RxTransactionID" Left="7169.762" Top="492.4801" Width="1440" Height="288" Text="# Rx" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="1" SummaryFunc="11" SummaryRunning="2" SummaryGroup="GroupHeader1" SummaryDistinct="RxTransactionID" />
+      <Control Type="AR.Label" Name="Label11" Left="11446.56" Top="264.96" Width="791.9996" Height="227.52" Caption="Total Paid" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-decoration: underline" />
+      <Control Type="AR.Field" Name="TextBox39" DataField="NetProfit" Left="12238.56" Top="492.4801" Width="1440" Height="288" Text="#,##0.00" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="1" SummaryRunning="2" SummaryGroup="GroupHeader1" />
+      <Control Type="AR.Field" Name="TextBox40" DataField="PatientID" Left="5879.523" Top="492.4801" Width="1290.24" Height="288" Text="# Pts" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="1" SummaryFunc="11" SummaryRunning="2" SummaryGroup="GroupHeader1" SummaryDistinct="PatientID" />
+      <Control Type="AR.Field" Name="TextBox41" DataField="TotalPricePaid" Left="10798.56" Top="492.4801" Width="1440" Height="288" Text="#,##0.00" OutputFormat="#,##0.00" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="1" SummaryRunning="2" SummaryGroup="GroupHeader1" />
+      <Control Type="AR.Label" Name="Label12" Left="9459.361" Top="264.96" Width="1339.201" Height="227.52" Caption=" # of 30 Day Fills" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-decoration: underline" />
+      <Control Type="AR.Field" Name="TextBox42" DataField="DaysSuppliedDividedBy30" Left="8624.162" Top="492.4801" Width="2188.8" Height="288" Text="#,##0" OutputFormat="#,##0" Style="font-family: Times New Roman; font-size: 9pt; text-align: right" SummaryType="1" SummaryRunning="2" SummaryGroup="GroupHeader1" />
+      <Control Type="AR.Label" Name="Label13" Left="4488.481" Top="264.96" Width="1391.041" Height="227.52" Caption="Grand Totals:" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-align: left; text-decoration: underline" />
+      <Control Type="AR.Label" Name="Label14" Left="8233.921" Top="264.96" Width="375.8403" Height="227.52" Caption=" Rxs" Style="font-family: Times New Roman; font-size: 9pt; font-weight: bold; text-decoration: underline" />
+      <Control Type="AR.Line" Name="Line3" X1="15264" Y1="164.16" X2="0" Y2="164.16" />
+    </Section>
+    <Section Type="PageFooter" Name="pageFooter" Height="270" BackColor="16777215">
+      <Control Type="AR.ReportInfo" Name="ReportInfo1" Left="0" Top="0" Width="4320" Height="270" FormatString="{RunDateTime:MM/dd/yyyy}" Style="font-size: 8pt" />
+      <Control Type="AR.ReportInfo" Name="ReportInfo2" Left="10800" Top="0" Width="4320" Height="270" FormatString="Page {PageNumber} of {PageCount}" Style="font-size: 8pt; text-align: right" />
+    </Section>
+    <Section Type="ReportFooter" Name="ReportFooter1" Height="0" BackColor="16777215" />
+  </Sections>
+  <ReportComponentTray />
+  <Script><![CDATA[public void pageHeader_Format()
+{
+	if(rpt.PageNumber == 1)
+	{
+	
+		this.pageHeader.Height = 0.00f;
+	}
+	else
+	{
+		this.pageHeader.Height = 0.417f;
+	}	
+}
+
+
+
+]]></Script>
+  <PageSettings LeftMargin="288" RightMargin="288" TopMargin="360" BottomMargin="360" Orientation="2" />
+  <Parameters />
+</ActiveReportsLayout>

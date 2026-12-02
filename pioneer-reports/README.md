@@ -4,7 +4,7 @@ Put the `.rpx` files here so every pharmacy pulls the exact layouts the app pars
 
 <!-- REPORTS TABLE: edit names here. docs/build_guide.py reads this table to build the setup PDF.
      Use [CODE] where the store code goes. Status: draft | final -->
-Status: draft
+Status: final
 
 | Saved report (.rpx) | Email attachment name | Schedule | Arrives | Feeds |
 |---|---|---|---|---|

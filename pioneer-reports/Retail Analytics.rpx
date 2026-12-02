@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ActiveReportsLayout Version="3.4" PrintWidth="18240" DocumentName="Retail Analytics" ScriptLang="C#" ShowParamUI="0" MasterReport="0">
+  <NewTechReport reportName="Retail Analytics" templateId="135" isSubreport="False" reportDescription="Point of Sale Retail Item Gross Profit specifically designed to be exported to Excel." />
+  <StyleSheet>
+    <Style Name="Normal" Value="font-family: Arial; font-style: normal; text-decoration: none; font-weight: normal; font-size: 10pt; color: Black; ddo-char-set: 186" />
+    <Style Name="Heading1" Value="font-size: 16pt; font-weight: bold" />
+    <Style Name="Heading2" Value="font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: italic" />
+    <Style Name="Heading3" Value="font-size: 13pt; font-weight: bold" />
+  </StyleSheet>
+  <Sections>
+    <Section Type="ReportHeader" Name="ReportHeader1" Height="270" BackColor="16777215" CanShrink="1">
+      <Control Type="AR.Field" Name="TextBox2" Left="0" Top="0" Width="6494.399" Height="270" Text="Item Name" Style="font-size: 8pt" />
+      <Control Type="AR.Field" Name="TextBox3" Left="9358.561" Top="0" Width="1710" Height="270" Text="Total Quantity" OutputFormat="" Style="text-align: right" />
+      <Control Type="AR.Field" Name="TextBox1" Left="6494.399" Top="0" Width="2864.879" Height="270" Text="Dept" OutputFormat="" Style="text-align: left" />
+      <Control Type="AR.Field" Name="TextBox4" Left="11067.84" Top="0" Width="1619.28" Height="270" Text="Total Paid" OutputFormat="" Style="text-align: right" />
+      <Control Type="AR.Field" Name="TextBox13" Left="12686.4" Top="0" Width="2190.24" Height="270" Text="Total Preferred Cost" OutputFormat="" Style="text-align: right" />
+      <Control Type="AR.Field" Name="TextBox5" Left="14876.64" Top="0" Width="1890" Height="270" Text="Total Gross Profit" OutputFormat="" Style="text-align: right" />
+      <Control Type="AR.Field" Name="TextBox28" Left="16765.92" Top="0" Width="1474.56" Height="270" Text="GP %" OutputFormat="" Style="text-align: right" />
+    </Section>
+    <Section Type="GroupHeader" Name="MainDepartmentGroupHeader" Height="0" DataField="MainDepartmentGroup" BackColor="16777215" />
+    <Section Type="GroupHeader" Name="ColumnHeader" Height="0" RepeatStyle="1" BackColor="16777215" />
+    <Section Type="Detail" Name="detail" Height="288" BackColor="16777215">
+      <Control Type="AR.Field" Name="txtItemName1" DataField="ItemName" Left="0" Top="0" Width="6494.399" Height="270" Text="Item" Style="font-size: 8pt" />
+      <Control Type="AR.Field" Name="txtTotalQuantity1" DataField="TotalQuantity" Left="9358.561" Top="1.072884E-05" Width="1709.28" Height="270" Text="[Qty]" OutputFormat="0.00" Style="text-align: right" />
+      <Control Type="AR.Field" Name="DepartmentName" DataField="DepartmentName" Left="6494.399" Top="0" Width="2864.159" Height="270" Text="DepartmentName" Style="font-size: 9pt" />
+      <Control Type="AR.Field" Name="txtTotalExtendedPrice1" DataField="TotalExtendedPrice" Left="11067.84" Top="-1.072884E-05" Width="1618.561" Height="270" Text="[Paid]" OutputFormat="c" Style="text-align: right" />
+      <Control Type="AR.Field" Name="TextBox12" DataField="PreferredProfitCost" Left="12686.4" Top="-1.072884E-05" Width="2190.24" Height="270" Text="[Preferred Profit Cost]" OutputFormat="c" Style="text-align: right" />
+      <Control Type="AR.Field" Name="txtTotalGrossProfit1" DataField="TotalGrossProfit" Left="14876.64" Top="0" Width="1889.28" Height="270" Text="[Profit]" OutputFormat="c" Style="text-align: right" />
+      <Control Type="AR.Field" Name="txtGPpercentScriptingDetails" Left="16765.92" Top="0" Width="1474.561" Height="288" Text="ScriptingCalculated" OutputFormat="0.00%; (0.00%)" Style="text-align: right" />
+    </Section>
+    <Section Type="GroupFooter" Name="ColumnFooter" Height="0" BackColor="16777215" />
+    <Section Type="GroupFooter" Name="MainDepartmentGroupFooter" Height="0" BackColor="16777215" />
+    <Section Type="ReportFooter" Name="ReportFooter1" Visible="0" Height="0" BackColor="16777215" CanShrink="1">
+      <Control Type="AR.Field" Name="txtReportTitle" Left="0" Top="0" Width="11520" Height="450.72" Text="No Data Available" CanShrink="1" Style="font-size: 14.25pt; font-weight: bold; ddo-char-set: 0" />
+    </Section>
+  </Sections>
+  <ReportComponentTray />
+  <Script><![CDATA[
+public void ActiveReport_NoData()
+{
+	foreach (Section s in rpt.Sections)
+	{
+		s.Visible = s.Name == "ReportFooter1";
+	}		
+	this.txtReportTitle.Visible = true;	
+}
+
+public void detail_Format()
+{
+	
+	//	TotalGrossprofit / TotalExtendedPrice
+	decimal totalGrossprofit = SetDecimalValue("TotalGrossprofit");
+	decimal totalExtendedPrice = SetDecimalValue("TotalExtendedPrice");	
+	this.txtGPpercentScriptingDetails.Value = totalExtendedPrice == 0 ? 0 : (totalGrossprofit / totalExtendedPrice);
+}
+
+private decimal SetDecimalValue(string fieldName)
+{
+	decimal feildValue = 0;	
+	if(rpt.Fields[fieldName] != null && rpt.Fields[fieldName].Value != null && rpt.Fields[fieldName].Value.ToString().Length > 0)
+	{
+		var type = rpt.Fields[fieldName].Value.GetType();
+		if(type == typeof(double) || type == typeof(float) || type == typeof(decimal))
+		{
+			feildValue = ((decimal) rpt.Fields[fieldName].Value);
+		}		
+	}	
+	return feildValue;
+}
+]]></Script>
+  <PageSettings LeftMargin="360" RightMargin="288" TopMargin="360" BottomMargin="360" />
+  <Parameters />
+</ActiveReportsLayout>
