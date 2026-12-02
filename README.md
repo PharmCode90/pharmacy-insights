@@ -32,8 +32,9 @@ From then on, every change is one sentence to Claude Code, e.g.
 - "Our OTC export calls the cost column `Unit Cost`. Make the parser accept it and add a test."
 - "Flag any payer whose negative-claim rate is over 10% this month."
 
-Claude Code reads `CLAUDE.md` first, so it knows the business rules (reversals, payer tiers,
-precheck timing) before touching anything.
+The business rules (reversals, payer tiers, precheck timing, in-house BIN) are in `AGENTS.md`.
+Claude Code loads it through `CLAUDE.md`; Codex, Cursor and Copilot read `AGENTS.md` directly. Using ChatGPT or
+another tool instead of Claude Code? Type the same requests from the guide into it.
 
 ### Why this instead of a hosted app builder
 - **No credit meter.** You pay for your Claude plan, not per edit.
