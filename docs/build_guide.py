@@ -157,7 +157,7 @@ def build_guide(path: Path):
     s += [steps([
         "Install <b>Node.js</b> (LTS version) from nodejs.org.",
         "Install <b>Claude Code</b> from claude.com/claude-code and sign in with your Claude account.",
-        "Get the code: on GitHub, open the Pharmacy Insights template and click <b>Use this template → Create a new repository</b> "
+        "Get the code: open <b>github.com/PharmCode90/pharmacy-insights</b> and click <b>Use this template → Create a new repository</b> "
         "(make it <b>Private</b>). Then download it to your computer, or ask Claude Code to clone it.",
         "Open the folder in Claude Code and type: <i>“Install everything and run the app locally.”</i>",
         "Open the address it gives you (usually http://localhost:5173). Everything you see is fake data.",

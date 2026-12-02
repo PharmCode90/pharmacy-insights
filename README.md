@@ -16,7 +16,7 @@ Open http://localhost:5173. Everything you see is synthetic.
 
 | Step | What you do | Time |
 |---|---|---|
-| 1 | Get the code: "Use this template" on GitHub (keep it private) | 1 min |
+| 1 | Get the code: github.com/PharmCode90/pharmacy-insights → "Use this template" (keep your copy private) | 1 min |
 | 2 | Open the folder in Claude Code: *"Install everything and run the app locally"* — demo data | 10 min |
 | 3 | Copy `.env.example` → `.env`; set pharmacy name, stores, store codes | 5 min |
 | 4 | Supabase project → SQL Editor → run `supabase/migrations/0001_core.sql` and `0002_email.sql`; add staff users | 10 min |
