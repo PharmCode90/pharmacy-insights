@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "functions": { "api/**/*.ts": { "maxDuration": 60 } },
+  "crons": [
+    { "path": "/api/send-report?kind=daily", "schedule": "30 12 * * 2-6" },
+    { "path": "/api/send-report?kind=weekly", "schedule": "45 12 * * 1" },
+    { "path": "/api/send-report?kind=monthly", "schedule": "15 13 2 * *" }
+  ]
+}
